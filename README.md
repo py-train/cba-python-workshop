@@ -10,6 +10,12 @@ The structure deliberately uses modules, separation of concerns, testing, and a 
 
 Build a practical Python application in a single, high-energy workshop by progressively moving from **Pythonic data processing** to a tested, modular, command-line application.
 
+
+## Entry Challenges
+
+What fun is a workshop if it doesn't present a challenge even before starting! So here it is: [Entry Challenge](./challenges/README.md)
+
+
 ## Workshop Structure
 
 | Module | Title | Duration |
