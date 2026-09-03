@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Challenge solutions (not distributed to participants)
+_solution.py
