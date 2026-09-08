@@ -19,7 +19,7 @@ conda env create -f enviornment.yml   # note: filename has a typo (enviornment)
 conda activate incident-analyzer
 ```
 
-Requires Python 3.10+.
+Requires Python 3.13+.
 
 ## Commands
 
