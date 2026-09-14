@@ -5,8 +5,11 @@ This module handles reading incident data from various file formats.
 
 import json
 import csv
+import logging
 from pathlib import Path
 from typing import List, Dict, Any
+
+logger = logging.getLogger(__name__)
 
 
 def read_json_file(file_path: Path) -> List[Dict[str, Any]]:
@@ -23,7 +26,6 @@ def read_json_file(file_path: Path) -> List[Dict[str, Any]]:
         json.JSONDecodeError: If file contains invalid JSON
     """
     # TODO: Implement in Module 1
-    # Hint: Use json.load() and handle the file context
     pass
 
 
@@ -40,12 +42,11 @@ def read_csv_file(file_path: Path) -> List[Dict[str, Any]]:
         FileNotFoundError: If file doesn't exist
     """
     # TODO: Implement in Module 1
-    # Hint: Use csv.DictReader()
     pass
 
 
 def load_incidents(file_path: Path) -> List[Dict[str, Any]]:
-    """Load incidents from a file, auto-detecting format.
+    """Load incidents from a file, auto-detecting format by extension.
 
     Args:
         file_path: Path to the file (JSON or CSV)
@@ -54,5 +55,4 @@ def load_incidents(file_path: Path) -> List[Dict[str, Any]]:
         List of incident dictionaries
     """
     # TODO: Implement in Module 1
-    # Hint: Check file extension and call appropriate function
     pass

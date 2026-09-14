@@ -4,8 +4,7 @@ This module contains unit tests for the analysis module.
 """
 
 import pytest
-# TODO: Import analysis functions once implemented
-# from incident_analyzer import analysis
+# from incident_analyzer import analysis  # Uncomment once analysis is implemented
 
 
 @pytest.fixture
@@ -47,10 +46,19 @@ def sample_incidents():
     ]
 
 
+def test_generate_summary_report(sample_incidents):
+    """Test the full summary report — implement count_by_severity etc. first."""
+    from incident_analyzer import analysis
+    report = analysis.generate_summary_report(sample_incidents)
+    assert "Total incidents: 4" in report
+    assert "critical: 1" in report
+    assert "api: 2" in report
+    assert "High priority" in report
+
+
 def test_count_by_severity(sample_incidents):
     """Test counting incidents by severity."""
     # TODO: Implement in Module 3
-    # Hint: Call analysis.count_by_severity and assert expected counts
     pass
 
 
@@ -69,11 +77,24 @@ def test_filter_by_severity(sample_incidents):
 def test_get_high_priority_incidents(sample_incidents):
     """Test getting high priority incidents."""
     # TODO: Implement in Module 3
-    # Hint: Should return INC001 and INC002 (critical/high severity, open status)
     pass
 
 
-# TODO: Add more tests for edge cases:
-# - Empty incident list
-# - Missing severity field
-# - Invalid severity values
+# Edge case tests (Module 3 exercise) ------------------------------------------
+
+def test_count_by_severity_empty_list():
+    """Edge case: empty incident list should return empty dict."""
+    # TODO: Implement in Module 3
+    pass
+
+
+def test_filter_by_severity_no_match(sample_incidents):
+    """Edge case: filtering for a severity with no matches returns empty list."""
+    # TODO: Implement in Module 3
+    pass
+
+
+def test_get_high_priority_excludes_resolved():
+    """Edge case: a critical incident with status='resolved' must NOT be high priority."""
+    # TODO: Implement in Module 3
+    pass

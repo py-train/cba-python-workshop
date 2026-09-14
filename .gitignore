@@ -219,3 +219,7 @@ __marimo__/
 
 # Challenge solutions (not distributed to participants)
 _solution.py
+_solution/
+
+# DuckDB database files
+*.duckdb

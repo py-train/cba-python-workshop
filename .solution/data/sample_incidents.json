@@ -1,0 +1,47 @@
+[
+  {
+    "id": "INC001",
+    "title": "Database connection failed",
+    "severity": "critical",
+    "service": "database",
+    "status": "open",
+    "created_at": "2026-08-28T08:00:00Z",
+    "description": "Primary database unreachable"
+  },
+  {
+    "id": "INC002",
+    "title": "High CPU usage",
+    "severity": "high",
+    "service": "api",
+    "status": "open",
+    "created_at": "2026-08-28T08:15:00Z",
+    "description": "API server CPU at 95%"
+  },
+  {
+    "id": "INC003",
+    "title": "Slow response times",
+    "severity": "medium",
+    "service": "api",
+    "status": "resolved",
+    "created_at": "2026-08-28T07:30:00Z",
+    "description": "Response times exceeded SLA"
+  },
+  {
+    "id": "INC004",
+    "title": "SSL certificate expiring",
+    "severity": "low",
+    "service": "web",
+    "status": "open",
+    "created_at": "2026-08-28T09:00:00Z",
+    "description": "Certificate expires in 7 days"
+  },
+  {
+    "id": "INC005",
+    "title": "Memory leak detected",
+    "severity": "high",
+    "service": "worker",
+    "status": "investigating",
+    "created_at": "2026-08-28T08:45:00Z",
+    "description": "Worker process memory growing unbounded"
+  }
+]
