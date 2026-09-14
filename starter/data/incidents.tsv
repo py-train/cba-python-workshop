@@ -1,0 +1,3 @@
+id	title	severity	service	status	created_at	description
+INC011	Queue depth growing	high	queue	open	2026-09-02T09:00:00Z	Message queue depth exceeding threshold
+INC012	TLS handshake errors	medium	gateway	open	2026-09-02T09:15:00Z	Intermittent TLS negotiation failures

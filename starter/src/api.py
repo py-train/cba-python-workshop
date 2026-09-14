@@ -98,34 +98,20 @@ def update_incident_endpoint(incident_id: str, updates: IncidentUpdate):
 
 @app.get("/incidents")
 def list_incidents(severity: Optional[str] = None, service: Optional[str] = None):
-    """List all incidents, optionally filtered by severity or service.
-
-    TODO: Implement in Module 4
-    Hint: db.filter_incidents(conn, severity=severity, service=service)
-    """
+    """List all incidents, optionally filtered by severity or service."""
     # TODO: Implement in Module 4
     pass
 
 
 @app.get("/incidents/{incident_id}")
 def get_incident(incident_id: str):
-    """Fetch a single incident by ID.
-
-    TODO: Implement in Module 4
-    Hint: db.get_incident_by_id(conn, incident_id)
-          raise HTTPException(status_code=404, ...) if the result is None
-    """
+    """Fetch a single incident by ID."""
     # TODO: Implement in Module 4
     pass
 
 
 @app.delete("/incidents/{incident_id}", status_code=204)
 def delete_incident_endpoint(incident_id: str):
-    """Delete an incident by ID.
-
-    TODO: Implement in Module 4
-    Hint: db.delete_incident(conn, incident_id) returns True/False
-          raise HTTPException(404) if False
-    """
+    """Delete an incident by ID."""
     # TODO: Implement in Module 4
     pass

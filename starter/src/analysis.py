@@ -20,7 +20,6 @@ def count_by_severity(incidents: List[Dict[str, Any]]) -> Dict[str, int]:
         Dictionary mapping severity to count
     """
     # TODO: Implement in Module 1
-    # Hint: Counter(i["severity"] for i in incidents) then dict(...)
     pass
 
 
@@ -34,7 +33,6 @@ def count_by_service(incidents: List[Dict[str, Any]]) -> Dict[str, int]:
         Dictionary mapping service to count
     """
     # TODO: Implement in Module 1
-    # Hint: same pattern as count_by_severity
     pass
 
 
@@ -52,7 +50,6 @@ def filter_by_severity(
         Filtered list of incidents
     """
     # TODO: Implement in Module 1
-    # Hint: [i for i in incidents if i["severity"] == severity]
     pass
 
 
@@ -68,7 +65,6 @@ def get_high_priority_incidents(
         List of high priority incidents
     """
     # TODO: Implement in Module 1
-    # Hint: severity in {"critical", "high"} AND status == "open"
     pass
 
 

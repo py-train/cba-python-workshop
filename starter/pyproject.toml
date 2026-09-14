@@ -23,6 +23,10 @@ dev = [
     "mypy>=1.13.0",
     "ruff>=0.8.0",
     "requests>=2.0.0",
+    "duckdb-cli>=1.1.0",
+    "ipykernel>=6.0.0",
+    "notebook>=7.0.0",
+    "jupyter>=1.0.0",
 ]
 
 [project.scripts]

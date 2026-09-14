@@ -97,7 +97,7 @@ def update_incident(
     return _fetch_one(conn, "SELECT * FROM incidents WHERE id = ?", [incident_id])
 
 
-# ---- TODO functions — use _fetch_dicts / _fetch_one as building blocks ----
+# ---- TODO functions ----
 
 def get_all_incidents(conn: duckdb.DuckDBPyConnection) -> list[dict]:
     """Fetch all incidents as plain dicts (compatible with analysis functions).
@@ -106,14 +106,12 @@ def get_all_incidents(conn: duckdb.DuckDBPyConnection) -> list[dict]:
         List of incident dicts ordered by id
     """
     # TODO: Implement in Module 4
-    # Hint: return _fetch_dicts(conn, "SELECT * FROM incidents ORDER BY id")
     pass
 
 
 def get_incident_by_id(conn: duckdb.DuckDBPyConnection, incident_id: str) -> Optional[dict]:
     """Fetch a single incident by ID, or None if not found."""
     # TODO: Implement in Module 4
-    # Hint: return _fetch_one(conn, "SELECT * FROM incidents WHERE id = ?", [incident_id])
     pass
 
 
@@ -122,32 +120,18 @@ def filter_incidents(
     severity: Optional[str] = None,
     service: Optional[str] = None,
 ) -> list[dict]:
-    """Fetch incidents optionally filtered by severity and/or service.
-
-    Hint:
-        conditions, params = [], []
-        if severity: conditions.append("severity = ?"); params.append(severity)
-        if service:  conditions.append("service = ?");  params.append(service)
-        where = f"WHERE {' AND '.join(conditions)}" if conditions else ""
-        return _fetch_dicts(conn, f"SELECT * FROM incidents {where} ORDER BY id", params)
-    """
+    """Fetch incidents optionally filtered by severity and/or service."""
     # TODO: Implement in Module 4
     pass
 
 
 def bulk_insert_incidents(conn: duckdb.DuckDBPyConnection, incidents: list[Incident]) -> int:
-    """Insert multiple Incidents and return the count inserted.
-
-    Hint: loop over incidents, call insert_incident for each, return len(incidents)
-    """
+    """Insert multiple Incidents and return the count inserted."""
     # TODO: Implement in Module 4
     pass
 
 
 def delete_incident(conn: duckdb.DuckDBPyConnection, incident_id: str) -> bool:
-    """Delete an incident by ID. Returns True if deleted, False if not found.
-
-    Hint: use _fetch_one to check existence first; DELETE; return True/False
-    """
+    """Delete an incident by ID. Returns True if deleted, False if not found."""
     # TODO: Implement in Module 4
     pass

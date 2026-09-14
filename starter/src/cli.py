@@ -93,16 +93,7 @@ def report(
 
 @app.command()
 def ingest(file_path: Path = typer.Argument(..., help="Path to incident data file (JSON or CSV)")):
-    """Load incidents from a file into the database.
-
-    TODO: Implement in Module 4
-    Pattern (follow the same wiring style as summary/search above):
-        records = parser.load_incidents(file_path)
-        incidents = [incident_from_dict(r) for r in records]
-        conn = db.init_db(DEFAULT_DB_PATH)
-        count = db.bulk_insert_incidents(conn, incidents)
-        typer.echo(f"Ingested {count} incidents into {DEFAULT_DB_PATH}")
-    """
+    """Load incidents from a file into the database."""
     # TODO: Implement in Module 4
     typer.echo(f"[not implemented] ingest: {file_path}")
 
@@ -112,13 +103,7 @@ def serve(
     host: str = typer.Option("127.0.0.1", help="Host to bind"),
     port: int = typer.Option(8000, help="Port to listen on"),
 ):
-    """Start the FastAPI server.
-
-    TODO: Implement in Module 4
-    Pattern:
-        import uvicorn
-        uvicorn.run("incident_analyzer.api:app", host=host, port=port, reload=False)
-    """
+    """Start the FastAPI server."""
     # TODO: Implement in Module 4
     typer.echo(f"[not implemented] serve on {host}:{port}")
 

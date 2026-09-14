@@ -1,0 +1,6 @@
+id,title,severity,service,status,created_at,description
+INC006,Disk space low,high,storage,open,2026-09-01T06:00:00Z,Root volume at 92% capacity
+INC007,Auth service timeout,critical,auth,open,2026-09-01T06:30:00Z,Login requests timing out after 500ms
+INC008,Scheduled job missed,medium,scheduler,open,2026-09-01T07:00:00Z,Nightly report job did not run
+INC009,Cache miss spike,low,cache,resolved,2026-09-01T05:45:00Z,Redis cache miss rate jumped to 80%
+INC010,Config deploy failed,high,deploy,investigating,2026-09-01T08:00:00Z,Canary rollout stuck at 10%
