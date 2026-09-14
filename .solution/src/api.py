@@ -53,11 +53,16 @@ def create_incident(incident: IncidentIn):
 @app.post("/incidents/bulk", status_code=201)
 def bulk_create_incidents(request: BulkIngestRequest):
     records = parser.load_incidents(Path(request.file_path))
-    incidents = [incident_from_dict(r) for r in records]
+    incidents, errors = [], []
+    for record in records:
+        try:
+            incidents.append(incident_from_dict(record))
+        except ValueError as e:
+            errors.append({"id": record.get("id"), "error": str(e)})
     conn = _conn()
     count = db.bulk_insert_incidents(conn, incidents)
-    logger.info("Bulk ingested %d incidents from %s", count, request.file_path)
-    return {"inserted": count}
+    logger.info("Bulk ingested %d incidents, %d skipped, from %s", count, len(errors), request.file_path)
+    return {"inserted": count, "skipped": errors}
 
 
 # NOTE: /incidents/summary must be defined BEFORE /incidents/{incident_id}

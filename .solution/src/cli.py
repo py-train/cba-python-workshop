@@ -93,13 +93,19 @@ def report(
 
 @app.command()
 def ingest(file_path: Path = typer.Argument(..., help="Path to incident data file (JSON or CSV)")):
-    """Load incidents from a file into the database."""
+    """Load incidents from a file into the database, skipping invalid records."""
     records = parser.load_incidents(file_path)
-    incidents = [incident_from_dict(r) for r in records]
+    incidents, skipped = [], 0
+    for record in records:
+        try:
+            incidents.append(incident_from_dict(record))
+        except ValueError as e:
+            typer.echo(f"Warning: skipping {record.get('id', '?')} — {e}", err=True)
+            skipped += 1
     conn = db.init_db(DEFAULT_DB_PATH)
-    count = db.bulk_insert_incidents(conn, incidents)
-    logger.info("Ingested %d incidents into %s", count, DEFAULT_DB_PATH)
-    typer.echo(f"Ingested {count} incidents into {DEFAULT_DB_PATH}")
+    db.bulk_insert_incidents(conn, incidents)
+    logger.info("Ingested %d incidents, skipped %d", len(incidents), skipped)
+    typer.echo(f"Ingested {len(incidents)} incidents into {DEFAULT_DB_PATH} ({skipped} skipped)")
 
 
 @app.command()
